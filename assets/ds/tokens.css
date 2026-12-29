@@ -1,0 +1,46 @@
+/* ==========================================================================
+   دليل أدوات الذكاء الاصطناعي — shared design tokens (mapped onto this page's names)
+   Same system as منصة الثانوية: night navy, gold accent, 20px cards.
+   Dark is the default; the light palette is the system's light theme.
+   ========================================================================== */
+:root, :root[data-theme="dark"]{
+  --bg:#070B12;
+  --surface:#0F1723;
+  --surface-2:#131D2A;
+  --text:#E9EEF6;
+  --text-soft:#C2CCD9;
+  --muted:#8D99A9;
+  --line:#1E2937;
+  --line-strong:#2C3947;
+  --accent:#E3C77E;
+  --accent-ink:#F2DFAE;
+  --accent-soft:#18212E;
+  --chip:#131D2A;
+  --chip-ink:#C2CCD9;
+  --warn:#E3C77E;
+  --warn-soft:#241E12;
+  --shadow:0 1px 2px rgba(0,0,0,.45), 0 14px 34px -24px rgba(0,0,0,.9);
+  --shadow-lg:0 30px 70px -40px rgba(0,0,0,.95);
+  --radius:20px;
+}
+:root[data-theme="light"]{
+  --bg:#FBF9F4;
+  --surface:#FFFFFF;
+  --surface-2:#FDFCF9;
+  --text:#121820;
+  --text-soft:#3B4552;
+  --muted:#5D6774;
+  --line:#E6E0D3;
+  --line-strong:#D5D1C9;
+  --accent:#B98C2E;
+  --accent-ink:#7E5F1E;
+  --accent-soft:#F7F1E2;
+  --chip:#F1EFEA;
+  --chip-ink:#4A5259;
+  --warn:#8A5A12;
+  --warn-soft:#FBF1DD;
+  --shadow:0 1px 2px rgba(18,24,32,.04), 0 8px 24px -18px rgba(18,24,32,.25);
+  --shadow-lg:0 24px 50px -30px rgba(18,24,32,.4);
+  --radius:20px;
+}
+::selection{background:rgba(227,199,126,.3);color:#FCF8EE}

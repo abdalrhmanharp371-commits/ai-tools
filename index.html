@@ -1,12 +1,11 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>دليل أدوات الذكاء الاصطناعي</title>
 <meta name="description" content="دليل عربي مبسّط لأدوات الذكاء الاصطناعي: كل أداة بتعمل إيه، مجانية ولا مدفوعة وبكام، وتشتغل من الموبايل ولا محتاجة كمبيوتر، ومتاحة في مصر ولا لأ.">
-<meta name="theme-color" content="#f6f5f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d1012" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#070B12">
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLYr9mE2YrZhCDYp9mE2KPYr9mI2KfYqiI+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9IiMwZDdhNWYiLz4KICA8cGF0aCBkPSJNMzIgMTUgNTEgMjUuNSAzMiAzNiAxMyAyNS41eiIgZmlsbD0iI2ZmZmZmZiIgb3BhY2l0eT0iLjk2Ii8+CiAgPHBhdGggZD0iTTEzIDMzLjUgMzIgNDQgNTEgMzMuNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utb3BhY2l0eT0iLjciIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTMgNDEuNSAzMiA1MiA1MSA0MS41IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmZmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNDIiIHN0cm9rZS13aWR0aD0iMy42IiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==" type="image/svg+xml">
 <script>
   /* تحديد الثيم قبل أول رسم عشان مفيش وميض */
@@ -14,7 +13,7 @@
     try {
       var p = new URLSearchParams(location.search).get('theme');
       var s = localStorage.getItem('theme');
-      var d = p || s || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var d = p || s || 'dark';
       document.documentElement.setAttribute('data-theme', d);
     } catch (e) {}
   })();
@@ -229,6 +228,7 @@ button:focus-visible, .card:focus-visible{outline:2px solid var(--accent); outli
 @media (prefers-reduced-motion:reduce){*{animation:none !important; transition:none !important}}
 
 </style>
+<link rel="stylesheet" href="assets/ds/tokens.css">
 </head>
 <body>
 
@@ -527,11 +527,11 @@ window.TOOLS = [
       meta.name = 'theme-color';
       document.head.appendChild(meta);
     }
-    meta.content = t === 'dark' ? '#0d1012' : '#f6f5f2';
+    meta.content = t === 'dark' ? '#070B12' : '#FBF9F4';
   }
   var saved = null;
   try { saved = localStorage.getItem('theme'); } catch (e) {}
-  var initial = params.get('theme') || saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  var initial = params.get('theme') || saved || 'dark';
   applyTheme(initial);
 
   document.getElementById('themeBtn').addEventListener('click', function () {
@@ -608,12 +608,12 @@ window.TOOLS = [
   function priceFacts(t) {
     var out = '';
     if (t.free) {
-      out += '<div class="fact"><span class="k">السعر</span><span class="v">' +
-        '<span class="pill green"><span class="dot"></span>مجاني</span> ' + esc(t.priceFree) + '</span></div>';
+      out += '<div class="fact" data-reveal><span class="k">السعر</span><span class="v">' +
+        '<span class="pill green" data-reveal><span class="dot"></span>مجاني</span> ' + esc(t.priceFree) + '</span></div>';
     }
     if (t.paid) {
-      out += '<div class="fact"><span class="k">' + (t.free ? '' : 'السعر') + '</span><span class="v">' +
-        (t.free ? '<span class="pill grey"><span class="dot"></span>مدفوع</span> ' : '') + esc(t.pricePaid) + '</span></div>';
+      out += '<div class="fact" data-reveal><span class="k">' + (t.free ? '' : 'السعر') + '</span><span class="v">' +
+        (t.free ? '<span class="pill grey" data-reveal><span class="dot"></span>مدفوع</span> ' : '') + esc(t.pricePaid) + '</span></div>';
     }
     return out;
   }
@@ -622,16 +622,16 @@ window.TOOLS = [
     var d = DEVICE[t.device] || DEVICE.computer;
     var e = EGYPT[t.egypt] || EGYPT.unknown;
     return '' +
-      '<article class="card" data-id="' + esc(t.id) + '" role="button" tabindex="0" aria-label="تفاصيل ' + esc(t.name) + '">' +
-        '<div class="card-top">' + logoHTML(t) +
-          '<div class="card-names"><h3>' + esc(t.name) + '</h3><p class="ar">' + esc(t.ar) + '</p></div>' +
+      '<article class="card" data-id="' + esc(t.id) + '" role="button" tabindex="0" aria-label="تفاصيل ' + esc(t.name) + '" data-reveal>' +
+        '<div class="card-top" data-reveal>' + logoHTML(t) +
+          '<div class="card-names" data-reveal><h3>' + esc(t.name) + '</h3><p class="ar">' + esc(t.ar) + '</p></div>' +
         '</div>' +
-        '<p class="what">' + esc(t.what) + '</p>' +
+        '<p class="what" data-reveal>' + esc(t.what) + '</p>' +
         (t.tags && t.tags.length ? '<div class="tags">' + t.tags.map(function (g) { return '<span class="tag">' + esc(g) + '</span>'; }).join('') + '</div>' : '') +
         '<div class="facts">' +
           priceFacts(t) +
-          '<div class="fact"><span class="k">الجهاز</span><span class="v"><span class="pill ' + d.pill + '"><span class="dot"></span>' + d.label + '</span> ' + esc(t.deviceNote) + '</span></div>' +
-          '<div class="fact"><span class="k">في مصر</span><span class="v"><span class="pill ' + e.pill + '"><span class="dot"></span>' + e.label + '</span> ' + esc(t.egyptNote) + '</span></div>' +
+          '<div class="fact" data-reveal><span class="k">الجهاز</span><span class="v"><span class="pill ' + d.pill + '" data-reveal><span class="dot"></span>' + d.label + '</span> ' + esc(t.deviceNote) + '</span></div>' +
+          '<div class="fact" data-reveal><span class="k">في مصر</span><span class="v"><span class="pill ' + e.pill + '" data-reveal><span class="dot"></span>' + e.label + '</span> ' + esc(t.egyptNote) + '</span></div>' +
         '</div>' +
       '</article>';
   }
@@ -645,7 +645,7 @@ window.TOOLS = [
       var items = visible.filter(function (t) { return t.level === lv.n; });
       if (!items.length) return;
       html += '<section class="level" id="level-' + lv.n + '" data-level="' + lv.n + '">' +
-        '<div class="level-head">' +
+        '<div class="level-head" data-reveal>' +
           '<span class="level-num">' + lv.n + '</span>' +
           '<div class="level-titles"><h2>' + esc(lv.title) + '</h2><p>' + esc(lv.sub) + '</p></div>' +
           '<span class="level-count">' + items.length + '</span>' +
@@ -674,21 +674,21 @@ window.TOOLS = [
     var e = EGYPT[t.egypt] || EGYPT.unknown;
     var priceBlock = '';
     if (t.free) {
-      priceBlock += '<div class="price-box free"><div class="lbl"><span class="pill green"><span class="dot"></span>مجاني</span></div>' +
+      priceBlock += '<div class="price-box free" data-reveal><div class="lbl"><span class="pill green" data-reveal><span class="dot"></span>مجاني</span></div>' +
         '<div class="amt">' + esc(t.priceFree) + '</div></div>';
     }
     if (t.paid) {
-      priceBlock += '<div class="price-box paid"><div class="lbl"><span class="pill grey"><span class="dot"></span>مدفوع</span></div>' +
+      priceBlock += '<div class="price-box paid" data-reveal><div class="lbl"><span class="pill grey" data-reveal><span class="dot"></span>مدفوع</span></div>' +
         '<div class="amt">' + esc(t.pricePaid) + '</div></div>';
     }
     return '' +
       '<div class="sheet-head">' + logoHTML(t) +
         '<div><h2 id="sheetName">' + esc(t.name) + '</h2><p class="ar">' + esc(t.ar) + '</p></div>' +
       '</div>' +
-      '<div class="sheet-block"><h3>بيعمل إيه</h3><p>' + esc(t.detail) + '</p></div>' +
-      '<div class="sheet-block"><h3>السعر</h3><div class="price-row">' + priceBlock + '</div></div>' +
-      '<div class="sheet-block"><h3>الجهاز</h3><p><span class="pill ' + d.pill + '"><span class="dot"></span>' + d.label + '</span> ' + esc(t.deviceNote) + '</p></div>' +
-      '<div class="sheet-block"><h3>في مصر</h3><p><span class="pill ' + e.pill + '"><span class="dot"></span>' + e.label + '</span> ' + esc(t.egyptNote) + '</p></div>' +
+      '<div class="sheet-block" data-reveal><h3>بيعمل إيه</h3><p>' + esc(t.detail) + '</p></div>' +
+      '<div class="sheet-block" data-reveal><h3>السعر</h3><div class="price-row">' + priceBlock + '</div></div>' +
+      '<div class="sheet-block" data-reveal><h3>الجهاز</h3><p><span class="pill ' + d.pill + '" data-reveal><span class="dot"></span>' + d.label + '</span> ' + esc(t.deviceNote) + '</p></div>' +
+      '<div class="sheet-block" data-reveal><h3>في مصر</h3><p><span class="pill ' + e.pill + '" data-reveal><span class="dot"></span>' + e.label + '</span> ' + esc(t.egyptNote) + '</p></div>' +
       (t.link ? '<a class="cta" href="' + esc(t.link) + '" target="_blank" rel="noopener noreferrer">الموقع الرسمي</a>' : '') +
       '<p class="stamp">الأسعار اتأكدنا منها يوم ' + esc(window.CHECKED || '') + ' من صفحة الأداة. راجعها قبل ما تدفع.</p>';
   }
@@ -785,5 +785,6 @@ window.TOOLS = [
 })();
 
 </script>
+<script src="assets/ds/ds.js" defer></script>
 </body>
 </html>
